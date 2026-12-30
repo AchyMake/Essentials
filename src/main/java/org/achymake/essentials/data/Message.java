@@ -203,12 +203,18 @@ public class Message {
      * @since many moons ago
      */
     public String censor(String message) {
-        for (var censored : getInstance().getConfig().getStringList("chat.censor")) {
-            if (message.toLowerCase().contains(censored.toLowerCase())) {
-                return message.toLowerCase().replace(censored.toLowerCase(), "*".repeat(censored.length()));
+        var config = getInstance().getConfig();
+        var builder = getBuilder();
+        for (var word : message.split(" ")) {
+            if (config.getStringList("chat.censor").contains(word.toLowerCase())) {
+                builder.append(word.replace(word, "*".repeat(word.length())));
+                builder.append(" ");
+            } else {
+                builder.append(word);
+                builder.append(" ");
             }
         }
-        return message;
+        return builder.toString().strip();
     }
     public boolean isURL(String message) {
         return message.contains("http://") || message.contains("https://") || message.contains("www.");

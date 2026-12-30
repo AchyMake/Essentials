@@ -46,12 +46,17 @@ chat:
     op: "%vault_prefix%&4%essentials_display_name%%vault_suffix%&f: "
   censor:
     - nigga
+    - nigge
+    - nigger
     - fuck
+    - fucker
+    - fucking
     - penis
     - porn
     - cum
     - pussy
     - vagina
+    - fag
     - faggot
     - gay
 commands:
