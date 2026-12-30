@@ -1,7 +1,7 @@
 name: Essentials
 version: '${project.version}'
 main: org.achymake.essentials.Essentials
-api-version: '26.3'
+api-version: '26.4.1'
 prefix: '${project.name}'
 load: STARTUP
 depend:
